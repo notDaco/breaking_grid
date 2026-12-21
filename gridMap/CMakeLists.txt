@@ -1,0 +1,2 @@
+target_include_directories(breaking_grid PRIVATE gridMap_common)
+add_subdirectory(src)
