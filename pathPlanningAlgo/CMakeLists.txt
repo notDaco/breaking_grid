@@ -1,0 +1,6 @@
+target_include_directories(breaking_grid PRIVATE pathPlanningAlgo_common)
+
+add_subdirectory(aStar)
+add_subdirectory(bfs)
+add_subdirectory(dijkstra)
+add_subdirectory(src)
