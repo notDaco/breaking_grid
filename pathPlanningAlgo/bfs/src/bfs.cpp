@@ -1,17 +1,16 @@
 #include "bfs.hpp"
 
-void aStar::computePath() {
+void bfs::computePath() {
 
     std::vector<Points> to_do;
     std::vector<Points> to_do_next;
     std::vector<PointScore> visited;
     std::vector<Points> visited_pose;
-    //std::vector<PointScore> path;
 
-    Points start_pose = occupancy_map.getInitPose();
-    Points final_pose = occupancy_map.getFinalPose();
+    Points start_pose = occupancy_map->getInitPose();
+    Points final_pose = occupancy_map->getFinalPose();
     PointScore final_point_score;
-    std::vector<std::vector<std::uint8_t>> map = occupancy_map.getMap();
+    std::vector<std::vector<std::uint8_t>> map = occupancy_map->getMap();
 
     std::uint8_t found_path = 0;
     std::uint16_t act_score = 0;
@@ -99,7 +98,7 @@ void aStar::computePath() {
 
     if(to_do.size() == 0){
 
-        std::cerr << "\nThere is no path that could lead to final position\n";
+        std::cerr << "\nThere is no path that could lead to final position.\n";
         std::cerr << "Try with an another map\n";
 
         return;

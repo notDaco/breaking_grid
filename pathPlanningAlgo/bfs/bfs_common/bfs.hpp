@@ -1,9 +1,10 @@
 #include "pathPlanningAlgo.hpp"
 
-class aStar : public pathPlanningAlgo {
+class bfs : public pathPlanningAlgo {
 
     public:
 
+        bfs(gridMap& grid_map) : pathPlanningAlgo(grid_map){};
         void computePath() override;
     
 };

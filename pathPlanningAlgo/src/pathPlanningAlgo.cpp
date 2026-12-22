@@ -1,36 +1,36 @@
 #include "pathPlanningAlgo.hpp"
 
-pathPlanningAlgo::pathPlanningAlgo(){
+pathPlanningAlgo::pathPlanningAlgo(gridMap& grid_map){
 
-    if (occupancy_map.getMap().size() == 0 || occupancy_map.getMap()[0].size() == 0){
+    //if (occupancy_map == nullptr){
 
-        std::cout << "There is no map loaded\n";
+        //std::cout << "There is no map loaded\n";
 
-        occupancy_map = createMap();
-        occupancy_map.setBoundaryPoses();
+        occupancy_map = &grid_map;
+        occupancy_map->setBoundaryPoses();
 
-    } else {
+    // } else {
 
-        std::string ans;
-        std::cout << "Do you want to change map? [y/n]\n";
-        std::cin >> ans;
+    //     std::string ans;
+    //     std::cout << "Do you want to change map? [y/n]\n";
+    //     std::cin >> ans;
 
-        while(ans != "y" && ans != "n"){
+    //     while(ans != "y" && ans != "n"){
             
-            std::cout << "Answer not valid\n";
-            std::cout << "Do you want to change map? [y/n]\n";
-            std::cin >> ans;
+    //         std::cout << "Answer not valid\n";
+    //         std::cout << "Do you want to change map? [y/n]\n";
+    //         std::cin >> ans;
 
-        }
+    //     }
 
-        if(ans == "y"){
+    //     if(ans == "y"){
 
-            occupancy_map = createMap();
-            occupancy_map.setBoundaryPoses();
+    //         *occupancy_map = createMap();
+    //         occupancy_map->setBoundaryPoses();
 
-        }
+    //     }
 
-    }
+    // }
 
 };
 
@@ -46,9 +46,9 @@ void pathPlanningAlgo::printPath() const {
 
     std::cout << "\n";
 
-    Points init_pose = occupancy_map.getInitPose();
-    Points final_pose = occupancy_map.getFinalPose();
-    std::vector<std::vector<std::uint8_t>> grid_map = occupancy_map.getMap();
+    Points init_pose = occupancy_map->getInitPose();
+    Points final_pose = occupancy_map->getFinalPose();
+    std::vector<std::vector<std::uint8_t>> grid_map = occupancy_map->getMap();
     Points handle;
 
     for(int j = grid_map.size() - 1; j >= 0; j += -1){
