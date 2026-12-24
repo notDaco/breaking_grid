@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <iostream>
 #include <random>
+#include <limits>
 
 constexpr std::uint8_t C_SAFETY_PARAM = 5;
 
@@ -69,6 +70,17 @@ std::uint8_t checkPresence(const T to_find, const std::vector<T>* array){
     }
     return (std::uint8_t)0;
 
+}
+
+template <typename T>
+std::uint32_t findArrayIdx(const T to_find, const std::vector<T>* array){
+    
+    for(int i = 0; i < array->size(); i++){
+        if(to_find == (*array)[i]){
+            return (std::uint32_t)i;
+        }
+    }
+    return (std::uint32_t)0;
 }
 
 
