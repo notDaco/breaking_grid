@@ -1,5 +1,6 @@
 #include "breaking_grid_common.hpp"
 #include "bfs.hpp"
+#include "dijkstra.hpp"
 
 int main(void){
 
@@ -14,7 +15,8 @@ int main(void){
         std::cout << "[1]: Generate a new occupancy map\n";
         std::cout << "[2]: Change free-point percentage of the occupancy map\n";
         std::cout << "[3]: Apply Breadth-First Search (BFS) algorithm\n";
-        std::cout << "[4]: Exit\n";
+        std::cout << "[4]: Apply Dijkstra algorithm\n";
+        std::cout << "[5]: Exit\n";
 
         std::string ans;
         std::cout << "\nChoose: ";
@@ -64,6 +66,20 @@ int main(void){
             }
 
         } else if (ans == "4" || ans == "[4]"){
+
+            if (occupancy_map_ptr == nullptr){
+
+                std::cerr << "There is no map loaded\n\n";
+
+            } else {
+
+                dijkstra dijkstra_algo(*occupancy_map_ptr);
+                dijkstra_algo.computePath();
+                dijkstra_algo.printPath();
+
+            }
+
+        } else if (ans == "5" || ans == "[5]"){
 
             break;
 

@@ -1,3 +1,6 @@
+#ifndef GRIDMAP_HPP
+#define GRIDMAP_HPP
+
 #include "breaking_grid_common.hpp"
 
 class gridMap {
@@ -25,3 +28,5 @@ class gridMap {
 gridMap createMap();
 
 Neighbour neighIdentification(Points pose, std::vector<std::vector<std::uint8_t>>* map);
+
+#endif

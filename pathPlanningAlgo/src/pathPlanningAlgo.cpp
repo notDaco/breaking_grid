@@ -2,8 +2,17 @@
 
 pathPlanningAlgo::pathPlanningAlgo(gridMap& grid_map){
 
-    occupancy_map = &grid_map;
-    occupancy_map->setBoundaryPoses();
+    if (occupancy_map == nullptr){
+
+        occupancy_map = &grid_map;
+        occupancy_map->setBoundaryPoses();
+
+    } else if (occupancy_map != &grid_map){
+
+        occupancy_map = &grid_map;
+        occupancy_map->setBoundaryPoses();
+
+    }
 
 };
 

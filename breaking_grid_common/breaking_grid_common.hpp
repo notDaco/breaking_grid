@@ -36,9 +36,10 @@ struct Neighbour {
     std::uint8_t left_free;
 };
 
+template <typename T>
 struct PointScore {
     Points pose;
-    std::uint16_t score;
+    T score;
 
     bool operator==(const PointScore& other) const {
         if(pose == other.pose && score == other.score){
@@ -54,17 +55,31 @@ struct PointScore {
         return false;
     };
 
+    bool operator==(const Points& other) const {
+        if(pose == other){
+            return true;
+        }
+        return false;
+    };
+
+    bool operator!=(const Points& other) const {
+        if(!((*this).pose == other)){
+            return true;
+        }
+        return false;
+    };
+
 };
 
-
-PointScore backpropagation(PointScore act_point_score, std::vector<PointScore>* visited);
-
-
 template <typename T>
-std::uint8_t checkPresence(const T to_find, const std::vector<T>* array){
+PointScore<T> backpropagation(PointScore<T> act_point_score, std::vector<PointScore<T>>* visited);
+
+
+template <typename T, typename U>
+std::uint8_t checkPresence(const T to_find, const std::vector<U>* array){
     
     for(int i = 0; i < array->size(); i++){
-        if(to_find == (*array)[i]){
+        if((*array)[i] == to_find){
             return (std::uint8_t)1;
         }
     }
@@ -72,15 +87,17 @@ std::uint8_t checkPresence(const T to_find, const std::vector<T>* array){
 
 }
 
-template <typename T>
-std::uint32_t findArrayIdx(const T to_find, const std::vector<T>* array){
+
+template <typename T, typename U>
+std::uint32_t findArrayIdx(const T to_find, const std::vector<U>* array){
     
     for(int i = 0; i < array->size(); i++){
-        if(to_find == (*array)[i]){
+        if((*array)[i] == to_find){
             return (std::uint32_t)i;
         }
     }
     return (std::uint32_t)0;
+
 }
 
 
