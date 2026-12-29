@@ -4,12 +4,12 @@ void bfs::computePath() {
 
     std::vector<Points> to_do;
     std::vector<Points> to_do_next;
-    std::vector<PointScore> visited;
+    std::vector<PointScore<std::uint16_t>> visited;
     std::vector<Points> visited_pose;
 
     Points start_pose = occupancy_map->getInitPose();
     Points final_pose = occupancy_map->getFinalPose();
-    PointScore final_point_score;
+    PointScore<std::uint16_t> final_point_score;
     std::vector<std::vector<std::uint8_t>> map = occupancy_map->getMap();
 
     std::uint8_t found_path = 0;
@@ -21,7 +21,7 @@ void bfs::computePath() {
 
         for(int i = 0; i < to_do.size(); i++){
 
-            PointScore visit_tmp;
+            PointScore<std::uint16_t> visit_tmp;
             visit_tmp.pose = to_do[i];
             visit_tmp.score = act_score; 
             visited.push_back(visit_tmp);
@@ -105,8 +105,8 @@ void bfs::computePath() {
 
     }
 
-    PointScore path_update;
-    PointScore act_point_score;
+    PointScore<std::uint16_t> path_update;
+    PointScore<std::uint16_t> act_point_score;
 
     act_point_score.pose = final_pose;
     act_point_score.score = final_point_score.score;
@@ -115,7 +115,7 @@ void bfs::computePath() {
 
         path_update = backpropagation(act_point_score, &visited);
 
-        if (path_update == PointScore{} && act_point_score.score > 1){
+        if (path_update == PointScore<std::uint16_t>{} && act_point_score.score > 1){
             std::cerr << "Problem in recostructing the path during backpropagation.\nThere is an error in the algorithm!\n";
             return;
         } else {

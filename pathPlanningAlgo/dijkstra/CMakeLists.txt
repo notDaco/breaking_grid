@@ -1,0 +1,3 @@
+target_include_directories(breaking_grid PRIVATE dijkstra_common)
+
+add_subdirectory(src)

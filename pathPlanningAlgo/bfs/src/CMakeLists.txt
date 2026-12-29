@@ -1,4 +1,3 @@
-target_sources(breaking_grid PRIVATE 
-    backpropagation.cpp
+target_sources(breaking_grid PRIVATE
     bfs.cpp
 )
