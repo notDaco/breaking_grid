@@ -1,16 +1,13 @@
 #include "pathPlanningAlgo.hpp"
 
-pathPlanningAlgo::pathPlanningAlgo(gridMap& grid_map){
+pathPlanningAlgo::pathPlanningAlgo(gridMap& grid_map, std::uint8_t new_map){
 
-    if (occupancy_map == nullptr){
-
-        occupancy_map = &grid_map;
-        occupancy_map->setBoundaryPoses();
-
-    } else if (occupancy_map != &grid_map){
+    if (occupancy_map == nullptr || new_map){
 
         occupancy_map = &grid_map;
         occupancy_map->setBoundaryPoses();
+
+        createAdjMatrix();
 
     }
 
@@ -89,6 +86,11 @@ void pathPlanningAlgo::createAdjMatrix(){
     }
 
     std::uint32_t nodes_len = graph_mat.nodes_vec.size();
+
+    graph_mat.weights_mat.resize(nodes_len);
+    for(int i = 0; i < nodes_len; i++){
+        graph_mat.weights_mat[i].resize(nodes_len);
+    }
 
     for(int j = 0; j < nodes_len; j++){
         for(int i = 0; i < nodes_len; i++){

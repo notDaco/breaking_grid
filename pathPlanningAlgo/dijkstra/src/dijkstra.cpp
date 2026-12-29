@@ -2,8 +2,6 @@
 
 void dijkstra::computePath() {
 
-    createAdjMatrix();
-
     Points start_point = occupancy_map->getInitPose();
     Points final_point = occupancy_map->getFinalPose();
 
@@ -18,12 +16,17 @@ void dijkstra::computePath() {
 
     nodes_score_tent.push_back(lower_path);
 
-    while(!checkPresence(final_point, &nodes_score_def) && nodes_score_tent.size() > 0){
+    do {
+
+        std::uint32_t idx_to_erase = findArrayIdx(lower_path, &nodes_score_tent);
+        nodes_score_tent.erase(nodes_score_tent.begin() + idx_to_erase);
+
+        nodes_score_def.push_back(lower_path);
+
+        lower_path = {};
+        lower_path.node_info.score = std::numeric_limits<float>::infinity();
 
         for(int i = 0; i < nodes_score_def.size(); i++){
-
-            lower_path = {};
-            lower_path.node_info.score = std::numeric_limits<float>::infinity();
 
             def_idx = findArrayIdx(nodes_score_def[i].node_info.pose, &graph_mat.nodes_vec);
 
@@ -42,8 +45,7 @@ void dijkstra::computePath() {
 
 
                         if(nodes_score_tent[tent_idx].node_info.score < lower_path.node_info.score){
-                            lower_path.node_info.score = nodes_score_tent[tent_idx].node_info.score;
-                            lower_path.node_info.pose = nodes_score_tent[tent_idx].node_info.pose;
+                            lower_path = nodes_score_tent[tent_idx];
                         }
 
                     } else {
@@ -56,8 +58,7 @@ void dijkstra::computePath() {
                         nodes_score_tent.push_back(tmp);
 
                         if(tmp.node_info.score < lower_path.node_info.score){
-                            lower_path.node_info.score = tmp.node_info.score;
-                            lower_path.node_info.pose = tmp.node_info.pose;
+                            lower_path = tmp;
                         }
 
                     }
@@ -68,12 +69,7 @@ void dijkstra::computePath() {
 
         }
 
-        std::uint32_t idx_to_erase = findArrayIdx(lower_path, &nodes_score_tent);
-        nodes_score_tent.erase(nodes_score_tent.begin() + idx_to_erase);
-
-        nodes_score_def.push_back(lower_path);
-
-    }
+    } while (!checkPresence(final_point, &nodes_score_def) && nodes_score_tent.size() > 0);
 
 
     if (checkPresence(final_point, &nodes_score_def)){

@@ -7,6 +7,8 @@ int main(void){
     gridMap *occupancy_map_ptr = nullptr;
     gridMap occupancy_map(0,0,0);
 
+    std::uint8_t new_map = 0;
+
     std::cout << std::endl;
 
     while(1){
@@ -26,6 +28,7 @@ int main(void){
 
             occupancy_map = createMap();
             occupancy_map_ptr = &occupancy_map;
+            new_map = 1;
 
             occupancy_map.printMap();
 
@@ -46,6 +49,8 @@ int main(void){
                 occupancy_map = gridMap((std::uint8_t)pct_free_points, (std::uint16_t)actual_map[0].size(), (std::uint16_t)actual_map.size());
                 
                 occupancy_map_ptr = &occupancy_map;
+
+                new_map = 1;
                 
                 occupancy_map.printMap();
             
@@ -59,9 +64,11 @@ int main(void){
 
             } else {
 
-                bfs bfs_algo(*occupancy_map_ptr);
+                bfs bfs_algo(*occupancy_map_ptr, new_map);
                 bfs_algo.computePath();
                 bfs_algo.printPath();
+
+                new_map = 0;
 
             }
 
@@ -73,9 +80,11 @@ int main(void){
 
             } else {
 
-                dijkstra dijkstra_algo(*occupancy_map_ptr);
+                dijkstra dijkstra_algo(*occupancy_map_ptr, new_map);
                 dijkstra_algo.computePath();
                 dijkstra_algo.printPath();
+
+                new_map = 0;
 
             }
 
