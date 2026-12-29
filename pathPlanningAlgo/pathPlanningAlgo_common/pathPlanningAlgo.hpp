@@ -51,13 +51,13 @@ class pathPlanningAlgo {
 
         inline static gridMap* occupancy_map = nullptr;
         std::vector<Points> path{};
-        AdjMatrix graph_mat{};
+        inline static AdjMatrix graph_mat{};
 
         void createAdjMatrix();
 
     public:
 
-        pathPlanningAlgo(gridMap& grid_map);
+        pathPlanningAlgo(gridMap& grid_map, std::uint8_t new_map);
         virtual void computePath() = 0;
         void printPath() const;
 
