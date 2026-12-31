@@ -9,6 +9,12 @@ struct AdjMatrix {
     std::vector<std::vector<float>> weights_mat;
 };
 
+struct Path {
+    std::vector<Points> nodes;
+    std::uint16_t length;
+    float cost;
+};
+
 template <typename T>
 struct TrackPath {
     PointScore<T> node_info;
@@ -50,7 +56,7 @@ class pathPlanningAlgo {
     protected:
 
         inline static gridMap* occupancy_map = nullptr;
-        std::vector<Points> path{};
+        Path path{};
         inline static AdjMatrix graph_mat{};
 
         void createAdjMatrix();
