@@ -119,11 +119,20 @@ void bfs::computePath() {
             std::cerr << "Problem in recostructing the path during backpropagation.\nThere is an error in the algorithm!\n";
             return;
         } else {
-            path.push_back(act_point_score.pose);
+
+            std::uint32_t from_idx = findArrayIdx(path_update.pose, &graph_mat.nodes_vec);
+            std::uint32_t to_idx = findArrayIdx(act_point_score.pose, &graph_mat.nodes_vec);
+
+            path.cost += graph_mat.weights_mat[from_idx][to_idx];
+
+            path.nodes.push_back(act_point_score.pose);
             act_point_score = path_update;
         }
 
-    }    
+    }
+    
+    std::reverse(path.nodes.begin(), path.nodes.end());
+    path.length = path.nodes.size();
 
 }
 

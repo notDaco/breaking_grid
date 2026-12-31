@@ -76,14 +76,24 @@ void dijkstra::computePath() {
 
         std::uint32_t act_idx;
         Points act_point = final_point;
+        std::uint8_t first_iter = 1;
 
         do {
 
-            path.push_back(act_point);
+            path.nodes.push_back(act_point);
             act_idx = findArrayIdx(act_point, &nodes_score_def);
+
+            if(first_iter){
+                path.cost = nodes_score_def[act_idx].node_info.score;
+                first_iter = 0;
+            }
+
             act_point = nodes_score_def[act_idx].node_parent;
         
         } while (nodes_score_def[act_idx].node_parent != start_point);
+
+        std::reverse(path.nodes.begin(), path.nodes.end());
+        path.length = path.nodes.size();
 
     } else {
 

@@ -7,6 +7,8 @@ pathPlanningAlgo::pathPlanningAlgo(gridMap& grid_map, std::uint8_t new_map){
         occupancy_map = &grid_map;
         occupancy_map->setBoundaryPoses();
 
+        graph_mat = {};
+
         createAdjMatrix();
 
     }
@@ -16,7 +18,7 @@ pathPlanningAlgo::pathPlanningAlgo(gridMap& grid_map, std::uint8_t new_map){
 
 void pathPlanningAlgo::printPath() const {
 
-    if (path.size() == 0){
+    if (path.nodes.size() == 0){
         std::cerr << "Path is not being computed or there is no path that could lead to final destination\n";
         return;
     }
@@ -39,7 +41,7 @@ void pathPlanningAlgo::printPath() const {
                 std::cout << "\033[1;34m" << (int)grid_map[j][i] << "\033[0m" << "    ";
             } else if (handle == final_pose){
                 std::cout << "\033[1;31m" << (int)grid_map[j][i] << "\033[0m" << "    ";
-            } else if (checkPresence(handle, &path)){
+            } else if (checkPresence(handle, &path.nodes)){
                 std::cout << "\033[1;32m" << (int)grid_map[j][i] << "\033[0m" << "    ";
             } else {
                 std::cout << (int)grid_map[j][i] << "    ";
@@ -50,9 +52,12 @@ void pathPlanningAlgo::printPath() const {
     }
 
     std::cout << "\n" << "init_pose: " << "(" << init_pose.x + 1 << "," << init_pose.y + 1 << ")\n";
-    std::cout << "\n" << "final_pose: " << "(" << final_pose.x + 1 << "," << final_pose.y + 1 << ")\n\n";  
+    std::cout << "\n" << "final_pose: " << "(" << final_pose.x + 1 << "," << final_pose.y + 1 << ")\n\n";
+    
+    std::cout << "Length of the path: " << path.length << "\n";
+    std::cout << "Cost of the path: " << path.cost;
 
-    std::cout << "\n";
+    std::cout << "\n\n";
 
 };
 
