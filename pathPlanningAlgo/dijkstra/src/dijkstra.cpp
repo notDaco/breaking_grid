@@ -18,56 +18,53 @@ void dijkstra::computePath() {
 
     do {
 
-        std::uint32_t idx_to_erase = findArrayIdx(lower_path, &nodes_score_tent);
-        nodes_score_tent.erase(nodes_score_tent.begin() + idx_to_erase);
-
-        nodes_score_def.push_back(lower_path);
+        std::uint32_t idx_to_erase;
 
         lower_path = {};
         lower_path.node_info.score = std::numeric_limits<float>::infinity();
 
-        for(int i = 0; i < nodes_score_def.size(); i++){
+        for(int i = 0; i < nodes_score_tent.size(); i++){
+            if(nodes_score_tent[i].node_info.score < lower_path.node_info.score){
+                lower_path = nodes_score_tent[i];
+                idx_to_erase = i;
+            }
+        }
 
-            def_idx = findArrayIdx(nodes_score_def[i].node_info.pose, &graph_mat.nodes_vec);
+        nodes_score_tent.erase(nodes_score_tent.begin() + idx_to_erase);
+        nodes_score_def.push_back(lower_path);  
 
-            for(int j = 0; j < graph_mat.nodes_vec.size(); j++){
+        std::uint16_t last_idx = nodes_score_def.size() - 1;
 
-                if (def_idx != j && isfinite(graph_mat.weights_mat[def_idx][j]) && !checkPresence(graph_mat.nodes_vec[j], &nodes_score_def)){
+        def_idx = findArrayIdx(nodes_score_def[last_idx].node_info.pose, &graph_mat.nodes_vec);
 
-                    if(checkPresence(graph_mat.nodes_vec[j], &nodes_score_tent)){
+        for(int j = 0; j < graph_mat.nodes_vec.size(); j++){
 
-                        tent_idx = findArrayIdx(graph_mat.nodes_vec[j], &nodes_score_tent);
+            if (def_idx != j && isfinite(graph_mat.weights_mat[def_idx][j]) && !checkPresence(graph_mat.nodes_vec[j], &nodes_score_def)){
 
-                        if(nodes_score_def[i].node_info.score + graph_mat.weights_mat[def_idx][j] < nodes_score_tent[tent_idx].node_info.score){
-                            nodes_score_tent[tent_idx].node_info.score = nodes_score_def[i].node_info.score + graph_mat.weights_mat[def_idx][j];
-                            nodes_score_tent[tent_idx].node_parent = graph_mat.nodes_vec[def_idx];
-                        }
+                if(checkPresence(graph_mat.nodes_vec[j], &nodes_score_tent)){
 
+                    tent_idx = findArrayIdx(graph_mat.nodes_vec[j], &nodes_score_tent);
 
-                        if(nodes_score_tent[tent_idx].node_info.score < lower_path.node_info.score){
-                            lower_path = nodes_score_tent[tent_idx];
-                        }
-
-                    } else {
-
-                        TrackPath<float> tmp;
-                        tmp.node_info.pose = graph_mat.nodes_vec[j];
-                        tmp.node_info.score = nodes_score_def[i].node_info.score + graph_mat.weights_mat[def_idx][j];
-                        tmp.node_parent = graph_mat.nodes_vec[def_idx];
-
-                        nodes_score_tent.push_back(tmp);
-
-                        if(tmp.node_info.score < lower_path.node_info.score){
-                            lower_path = tmp;
-                        }
-
+                    if(nodes_score_def[last_idx].node_info.score + graph_mat.weights_mat[def_idx][j] < nodes_score_tent[tent_idx].node_info.score){
+                        nodes_score_tent[tent_idx].node_info.score = nodes_score_def[last_idx].node_info.score + graph_mat.weights_mat[def_idx][j];
+                        nodes_score_tent[tent_idx].node_parent = graph_mat.nodes_vec[def_idx];
                     }
+
+                } else {
+
+                    TrackPath<float> tmp;
+                    tmp.node_info.pose = graph_mat.nodes_vec[j];
+                    tmp.node_info.score = nodes_score_def[last_idx].node_info.score + graph_mat.weights_mat[def_idx][j];
+                    tmp.node_parent = graph_mat.nodes_vec[def_idx];
+
+                    nodes_score_tent.push_back(tmp);
 
                 }
 
             }
 
         }
+
 
     } while (!checkPresence(final_point, &nodes_score_def) && nodes_score_tent.size() > 0);
 
